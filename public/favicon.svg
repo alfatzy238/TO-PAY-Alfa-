@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="topay-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143D28" />
+      <stop offset="100%" stop-color="#0B2316" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7AE53F" />
+      <stop offset="100%" stop-color="#55B824" />
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Shield -->
+  <rect width="120" height="120" rx="30" fill="url(#topay-grad)" />
+  <rect x="3" y="3" width="114" height="114" rx="27" fill="none" stroke="#225438" stroke-width="2" />
+  <!-- Leaf Eco Accent -->
+  <path d="M78 30 C86 28, 92 34, 90 42 C88 50, 78 52, 72 48 C68 44, 70 32, 78 30 Z" fill="url(#accent-grad)" />
+  <path d="M74 46 C77 41, 82 37, 86 34" stroke="#143D28" stroke-width="2" stroke-linecap="round" />
+  <!-- Letter T -->
+  <path d="M30 42 L66 42 M48 42 L48 88" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Letter P -->
+  <path d="M68 54 L68 88 M68 54 C78 54, 86 60, 86 68 C86 76, 78 82, 68 82 L68 82" stroke="url(#accent-grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

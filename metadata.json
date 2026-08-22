@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix Remix TO PAY - Eco Digital Payment",
+  "description": "Aplikasi dan Web Dashboard Pembayaran Digital Ramah Lingkungan berbasis identitas visual TO PAY.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

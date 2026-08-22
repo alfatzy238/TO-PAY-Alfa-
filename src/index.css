@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+  
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom scrollbars with eco styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(20, 61, 40, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 61, 40, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 61, 40, 0.4);
+}
+
+/* Organic leaf watermarks & subtle patterns */
+.eco-pattern {
+  background-image: radial-gradient(rgba(107, 203, 55, 0.12) 1px, transparent 1px), radial-gradient(rgba(20, 61, 40, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.eco-leaf-mesh {
+  background: radial-gradient(circle at 100% 0%, rgba(107, 203, 55, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 0% 100%, rgba(20, 61, 40, 0.08) 0%, transparent 60%);
+}
+
+@keyframes pulse-lime {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes scan-beam {
+  0% {
+    top: 5%;
+    opacity: 0.4;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  100% {
+    top: 5%;
+    opacity: 0.4;
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 2.2s ease-in-out infinite;
+}
+

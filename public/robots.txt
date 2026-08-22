@@ -1,0 +1,26 @@
+# Robots.txt for TO PAY — Digital Payment Platform
+User-agent: *
+Allow: /
+Allow: /tentang
+Allow: /fitur
+Allow: /qris
+Allow: /pembayaran-digital
+Allow: /top-up
+Allow: /transfer
+Allow: /bantuan
+Allow: /faq
+Allow: /syarat-ketentuan
+Allow: /kebijakan-privasi
+
+# Disallow authenticated, private, and internal API routes
+Disallow: /admin
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /transaction/
+Disallow: /settings
+
+# Sitemap Location
+Sitemap: https://topay.id/sitemap.xml
