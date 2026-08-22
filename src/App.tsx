@@ -42,13 +42,9 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { TransactionPinModal, TransactionSummaryData } from './components/TransactionPinModal';
 import { PersonalCashFlowModal } from './components/PersonalCashFlowModal';
 import { CashFlowDashboardModal } from './components/CashFlowDashboardModal';
-import { SEOHead } from './components/SEOHead';
-import { PublicLandingView } from './components/PublicLandingView';
-import { NotFoundPage } from './components/NotFoundPage';
-import { Smartphone, Monitor, Globe, ChevronRight, Sparkles, CheckCircle2, Info, AlertTriangle, X, Activity, LogIn } from 'lucide-react';
+import { Smartphone, Monitor, ChevronRight, Sparkles, CheckCircle2, Info, AlertTriangle, X, Activity } from 'lucide-react';
 
 type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated';
-type ViewType = 'landing' | 'app' | 'admin' | '404';
 
 interface ToastState {
   id: string;
@@ -56,52 +52,15 @@ interface ToastState {
   message: string;
 }
 
-const getInitialRouteInfo = (): { view: ViewType; path: string } => {
-  if (typeof window !== 'undefined') {
-    const pathname = window.location.pathname.toLowerCase();
-    if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-      return { view: 'admin', path: '/admin' };
-    }
-    if (pathname === '/app' || pathname === '/dashboard') {
-      return { view: 'app', path: '/dashboard' };
-    }
-    const publicPaths = [
-      '/',
-      '/fitur',
-      '/qris',
-      '/pembayaran-digital',
-      '/top-up',
-      '/transfer',
-      '/bantuan',
-      '/faq',
-      '/tentang',
-      '/syarat-ketentuan',
-      '/kebijakan-privasi',
-    ];
-    if (publicPaths.includes(pathname)) {
-      return { view: 'landing', path: pathname };
-    }
-    if (pathname !== '/' && !pathname.startsWith('/api/')) {
-      return { view: '404', path: pathname };
-    }
-  }
-  return { view: 'landing', path: '/' };
-};
-
 export default function App() {
-  // Routing & View State
-  const initialRoute = getInitialRouteInfo();
-  const [currentView, setCurrentView] = useState<ViewType>(initialRoute.view);
-  const [seoPath, setSeoPath] = useState<string>(initialRoute.path);
-
   // App State
   const [showSplash, setShowSplash] = useState<boolean>(true);
   const [authStatus, setAuthStatus] = useState<AuthStatus>('loading');
+  const [currentView, setCurrentView] = useState<'app' | 'admin'>('app');
   const [activeTab, setActiveTab] = useState<TabType>('home');
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
   const [phoneFrameMode, setPhoneFrameMode] = useState<boolean>(false);
   const [toast, setToast] = useState<ToastState | null>(null);
-
 
   // Business Data State (Initialized from persistent storage / local cache)
   const [user, setUser] = useState<UserProfile>(() => {
@@ -485,310 +444,19 @@ export default function App() {
     }
   };
 
-  // Dynamic SEO metadata calculation based on view, tab, path & modals
-  const seoMeta = (() => {
-    if (currentView === '404') {
-      return {
-        title: '404 — Halaman Tidak Ditemukan | TO PAY',
-        description: 'Halaman yang Anda cari tidak dapat ditemukan. Kembali ke beranda TO PAY.',
-        canonicalPath: '/404',
-        isPrivate: true,
-      };
-    }
-    if (currentView === 'admin') {
-      return {
-        title: 'TO PAY — Admin Dashboard & Security Command',
-        description: 'Portal administrasi sistem, mitigasi insiden keamanan, dan monitoring transaksi TO PAY.',
-        canonicalPath: '/admin',
-        isPrivate: true,
-      };
-    }
-    if (currentView === 'landing') {
-      if (seoPath === '/fitur' || seoPath === '/pembayaran-digital') {
-        return {
-          title: 'TO PAY — Fitur & Layanan Pembayaran Digital',
-          description: 'Jelajahi fitur lengkap TO PAY: transfer instan gratis, pembayaran QRIS nasional, top up e-wallet, dan bayar tagihan.',
-          canonicalPath: '/fitur',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/qris') {
-        return {
-          title: 'TO PAY — Pembayaran QRIS Cepat & Praktis',
-          description: 'Scan dan bayar dengan standar QRIS nasional di jutaan merchant di seluruh Indonesia secara instan dengan TO PAY.',
-          canonicalPath: '/qris',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/transfer') {
-        return {
-          title: 'TO PAY — Transfer Saldo & Kirim Uang Cepat',
-          description: 'Kirim uang dan transfer saldo sesama akun TO PAY gratis tanpa biaya serta transfer antar bank instan 24 jam.',
-          canonicalPath: '/transfer',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/top-up') {
-        return {
-          title: 'TO PAY — Top Up Saldo Dompet Digital',
-          description: 'Isi ulang saldo dompet digital TO PAY mudah melalui transfer bank, virtual account, minimarket, dan e-wallet.',
-          canonicalPath: '/top-up',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/tentang') {
-        return {
-          title: 'TO PAY — Tentang TO PAY Indonesia',
-          description: 'Mengenal TO PAY, platform pembayaran digital ramah lingkungan terdepan untuk transaksi cepat, aman, dan mudah.',
-          canonicalPath: '/tentang',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/bantuan' || seoPath === '/faq') {
-        return {
-          title: 'TO PAY — Pusat Bantuan & Layanan CS 24/7',
-          description: 'Pusat bantuan resmi TO PAY dengan dukungan CS 24 jam via WhatsApp 08567348139, email, dan FAQ lengkap.',
-          canonicalPath: '/faq',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/syarat-ketentuan') {
-        return {
-          title: 'TO PAY — Syarat & Ketentuan Layanan',
-          description: 'Syarat dan ketentuan resmi penggunaan layanan platform pembayaran digital TO PAY.',
-          canonicalPath: '/syarat-ketentuan',
-          isPrivate: false,
-        };
-      }
-      if (seoPath === '/kebijakan-privasi') {
-        return {
-          title: 'TO PAY — Kebijakan Privasi & Perlindungan Data',
-          description: 'Kebijakan privasi dan komitmen perlindungan data pribadi pengguna platform TO PAY sesuai regulasi PDP.',
-          canonicalPath: '/kebijakan-privasi',
-          isPrivate: false,
-        };
-      }
-      return {
-        title: 'TO PAY — Pembayaran Digital Cepat, Aman & Mudah',
-        description: 'TO PAY adalah platform pembayaran digital untuk transaksi, transfer, top up, QRIS, dan kebutuhan pembayaran online dengan pengalaman yang cepat, aman, dan mudah.',
-        canonicalPath: '/',
-        isPrivate: false,
-      };
-    }
-    // Authenticated / App subviews:
-    if (authStatus === 'unauthenticated') {
-      return {
-        title: 'TO PAY — Masuk ke Akun Pembayaran Digital',
-        description: 'Masuk ke akun TO PAY Anda untuk melakukan transfer, cek saldo, transaksi QRIS, dan top up aman.',
-        canonicalPath: '/login',
-        isPrivate: true,
-      };
-    }
-    if (showQRISModal) {
-      return {
-        title: 'TO PAY — Pembayaran QRIS Cepat & Praktis',
-        description: 'Pindai dan bayar merchant menggunakan kode QRIS.',
-        canonicalPath: '/qris',
-        isPrivate: true,
-      };
-    }
-    if (showTransferModal) {
-      return {
-        title: 'TO PAY — Transfer Saldo & Kirim Uang Cepat',
-        description: 'Kirim uang ke sesama pengguna atau rekening bank tujuan.',
-        canonicalPath: '/transfer',
-        isPrivate: true,
-      };
-    }
-    if (showTopUpModal || showEWalletModal) {
-      return {
-        title: 'TO PAY — Top Up Saldo Dompet Digital',
-        description: 'Isi ulang saldo akun TO PAY Anda dengan mudah.',
-        canonicalPath: '/top-up',
-        isPrivate: true,
-      };
-    }
-    if (showHelpCenterModal) {
-      return {
-        title: 'TO PAY — Pusat Bantuan & Layanan CS 24/7',
-        description: 'Layanan pelanggan 24/7 dan tiket bantuan pengaduan.',
-        canonicalPath: '/bantuan',
-        isPrivate: true,
-      };
-    }
-    if (legalModalType === 'terms') {
-      return {
-        title: 'TO PAY — Syarat & Ketentuan Layanan',
-        description: 'Syarat dan ketentuan layanan resmi TO PAY.',
-        canonicalPath: '/syarat-ketentuan',
-        isPrivate: false,
-      };
-    }
-    if (legalModalType === 'privacy') {
-      return {
-        title: 'TO PAY — Kebijakan Privasi & Perlindungan Data',
-        description: 'Kebijakan privasi dan perlindungan data TO PAY.',
-        canonicalPath: '/kebijakan-privasi',
-        isPrivate: false,
-      };
-    }
-    if (activeTab === 'riwayat') {
-      return {
-        title: 'TO PAY — Riwayat & Mutasi Transaksi Digital',
-        description: 'Cek riwayat transaksi, mutasi keluar masuk saldo, dan bukti transfer.',
-        canonicalPath: '/riwayat',
-        isPrivate: true,
-      };
-    }
-    if (activeTab === 'promo') {
-      return {
-        title: 'TO PAY — Promo & Penawaran Menarik',
-        description: 'Kumpulan promo hemat, diskon tagihan, dan cashback pembayaran TO PAY.',
-        canonicalPath: '/promo',
-        isPrivate: true,
-      };
-    }
-    if (activeTab === 'profile') {
-      return {
-        title: 'TO PAY — Pengaturan Akun & Keamanan',
-        description: 'Kelola profil akun, PIN 6-digit, perangkat terhubung, dan pengaturan keamanan.',
-        canonicalPath: '/profile',
-        isPrivate: true,
-      };
-    }
-    return {
-      title: 'TO PAY — Dashboard Pembayaran Digital',
-      description: 'Dashboard akun TO PAY Anda untuk transaksi, cek saldo, dan transfer instan.',
-      canonicalPath: '/dashboard',
-      isPrivate: true,
-    };
-  })();
-
-  // 1. 404 Not Found Page View
-  if (currentView === '404') {
-    return (
-      <NotFoundPage
-        onGoHome={() => {
-          setCurrentView('landing');
-          setSeoPath('/');
-          if (typeof window !== 'undefined') window.history.pushState({}, '', '/');
-        }}
-        onOpenHelp={() => {
-          setCurrentView('landing');
-          setSeoPath('/bantuan');
-          setShowHelpCenterModal(true);
-        }}
-      />
-    );
-  }
-
-  // 2. Public SEO Landing Page View
-  if (currentView === 'landing') {
-    return (
-      <div className="relative min-h-screen">
-        <SEOHead
-          title={seoMeta.title}
-          description={seoMeta.description}
-          canonicalPath={seoMeta.canonicalPath}
-          isPrivate={seoMeta.isPrivate}
-        />
-
-        {/* Global Floating Toast */}
-        {toast && (
-          <div className="fixed top-4 inset-x-0 mx-auto max-w-sm z-[100] px-4 pointer-events-auto animate-in fade-in slide-in-from-top-4 duration-300">
-            <div
-              className={`p-3.5 rounded-2xl shadow-xl border flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold transition-all ${
-                toast.type === 'success'
-                  ? 'bg-[#143D28] text-white border-[#2A6546]'
-                  : toast.type === 'info'
-                    ? 'bg-[#0F2D1F] text-emerald-50 border-[#1E4E36]'
-                    : 'bg-rose-900 text-white border-rose-700'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-[#6BCB37] shrink-0" />}
-                {toast.type === 'info' && <Info className="w-5 h-5 text-[#6BCB37] shrink-0" />}
-                {toast.type === 'error' && <AlertTriangle className="w-5 h-5 text-rose-300 shrink-0" />}
-                <span>{toast.message}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setToast(null)}
-                className="text-gray-300 hover:text-white cursor-pointer p-0.5"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        <PublicLandingView
-          onOpenApp={() => setCurrentView('app')}
-          onOpenLogin={() => {
-            if (authStatus === 'authenticated') {
-              setCurrentView('app');
-            } else {
-              setAuthStatus('unauthenticated');
-              setCurrentView('app');
-            }
-          }}
-          onOpenHelpModal={() => setShowHelpCenterModal(true)}
-          onOpenLegalDoc={(type) => setLegalModalType(type)}
-          activeSeoPath={seoPath}
-          onNavigatePath={(path) => {
-            setSeoPath(path);
-            if (typeof window !== 'undefined') window.history.pushState({}, '', path);
-          }}
-        />
-
-        {/* Pusat Bantuan Modal */}
-        {showHelpCenterModal && (
-          <HelpCenterModal
-            isOpen={showHelpCenterModal}
-            onClose={() => setShowHelpCenterModal(false)}
-            isDarkMode={false}
-          />
-        )}
-
-        {/* Syarat & Ketentuan / Kebijakan Privasi Modal */}
-        {legalModalType && (
-          <LegalDocModal
-            type={legalModalType}
-            isOpen={!!legalModalType}
-            onClose={() => setLegalModalType(null)}
-            isDarkMode={false}
-          />
-        )}
-      </div>
-    );
-  }
-
-  // 3. Splash Screen & Loading for App
+  // 1. Splash Screen & Loading
   if (showSplash || authStatus === 'loading') {
     return (
       <div className={isDarkMode ? 'dark bg-[#0A1610]' : 'bg-[#FAFCFA]'}>
-        <SEOHead
-          title="TO PAY — Memuat Aplikasi..."
-          description="Memuat aplikasi pembayaran digital TO PAY."
-          canonicalPath="/app"
-          isPrivate={true}
-        />
         <SplashScreen onFinish={() => setShowSplash(false)} isDarkMode={isDarkMode} />
       </div>
     );
   }
 
-  // 4. Login Screen (Unauthenticated)
+  // 2. Login Screen (Unauthenticated)
   if (authStatus === 'unauthenticated') {
     return (
       <div className={`relative min-h-screen ${isDarkMode ? 'dark bg-[#0A1610]' : 'bg-[#FAFCFA]'}`}>
-        <SEOHead
-          title="TO PAY — Masuk ke Akun Pembayaran Digital"
-          description="Masuk ke akun TO PAY Anda untuk melakukan transfer, cek saldo, transaksi QRIS, dan top up aman."
-          canonicalPath="/login"
-          isPrivate={true}
-        />
-
         {/* Floating Toast on Login Screen */}
         {toast && (
           <div className="fixed top-4 inset-x-0 mx-auto max-w-sm z-[100] px-4 pointer-events-auto animate-in fade-in slide-in-from-top-4 duration-300">
@@ -817,17 +485,6 @@ export default function App() {
             </div>
           </div>
         )}
-
-        <div className="absolute top-4 left-4 z-40">
-          <button
-            onClick={() => setCurrentView('landing')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#143D28]/90 border border-gray-200 dark:border-[#225438] text-xs font-bold text-[#143D28] dark:text-emerald-300 shadow-sm cursor-pointer hover:bg-white transition-all"
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>Ke Halaman Utama</span>
-          </button>
-        </div>
-
         <LoginScreen
           onLoginSuccess={handleLoginSuccess}
           isDarkMode={isDarkMode}
@@ -836,17 +493,10 @@ export default function App() {
     );
   }
 
-  // 5. Web Admin Dashboard View
+  // 3. Web Admin Dashboard View
   if (currentView === 'admin') {
     return (
       <div className={isDarkMode ? 'dark bg-[#0A1610]' : 'bg-[#FAFCFA]'}>
-        <SEOHead
-          title="TO PAY — Admin Dashboard & Security Command"
-          description="Portal administrasi sistem, mitigasi insiden keamanan, dan monitoring transaksi TO PAY."
-          canonicalPath="/admin"
-          isPrivate={true}
-        />
-
         {/* Floating Toast on Admin */}
         {toast && (
           <div className="fixed top-4 inset-x-0 mx-auto max-w-sm z-[100] px-4 pointer-events-auto">
@@ -870,20 +520,13 @@ export default function App() {
     );
   }
 
-  // 6. Mobile / Web Application View
+  // 4. Mobile Application View
   return (
     <div
       className={`min-h-screen transition-colors ${
         isDarkMode ? 'dark bg-[#0A1610] text-white' : 'bg-[#F4F7F4] text-[#0F2D1F]'
       }`}
     >
-      <SEOHead
-        title={seoMeta.title}
-        description={seoMeta.description}
-        canonicalPath={seoMeta.canonicalPath}
-        isPrivate={seoMeta.isPrivate}
-      />
-
       {/* Top Floating App/Web Mode Bar */}
       <div className="w-full bg-[#143D28] text-white px-4 py-2 text-xs flex items-center justify-between shadow-xs sticky top-0 z-30">
         <div className="flex items-center gap-2">
@@ -892,16 +535,6 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCurrentView('landing')}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 text-white hover:bg-white/25 font-semibold transition-all cursor-pointer"
-            title="Lihat Website Landing SEO"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#7AE53F]" />
-            <span>Landing Page</span>
-          </button>
-
           <button
             type="button"
             onClick={() => setPhoneFrameMode(!phoneFrameMode)}
@@ -923,7 +556,6 @@ export default function App() {
           </button>
         </div>
       </div>
-
 
       {/* Floating Toast Notification Banner */}
       {toast && (

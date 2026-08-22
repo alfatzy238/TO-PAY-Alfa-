@@ -2,7 +2,7 @@ import React from 'react';
 
 interface ToPayLogoProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'custom' | number;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'custom';
   customHeight?: number;
   showText?: boolean;
   showTagline?: boolean;
@@ -18,7 +18,7 @@ export const ToPayLogo: React.FC<ToPayLogoProps> = ({
   variant = 'default',
 }) => {
   // Dimension mapping
-  const sizeMap: Record<string, { iconSize: number; textSize: string; spacing: string }> = {
+  const sizeMap = {
     sm: { iconSize: 28, textSize: 'text-sm', spacing: 'gap-1.5' },
     md: { iconSize: 40, textSize: 'text-lg', spacing: 'gap-2' },
     lg: { iconSize: 56, textSize: 'text-2xl', spacing: 'gap-3' },
@@ -26,13 +26,7 @@ export const ToPayLogo: React.FC<ToPayLogoProps> = ({
     custom: { iconSize: customHeight || 40, textSize: 'text-lg', spacing: 'gap-2' },
   };
 
-  const currentSize = typeof size === 'number'
-    ? {
-        iconSize: size,
-        textSize: size <= 32 ? 'text-sm' : size <= 48 ? 'text-lg' : 'text-2xl',
-        spacing: size <= 32 ? 'gap-1.5' : 'gap-2',
-      }
-    : sizeMap[size] || sizeMap.md;
+  const currentSize = sizeMap[size];
 
   // Palette definition strictly based on brand rules
   // Forest Green: #143D28 / #16422F
